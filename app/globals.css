@@ -1,0 +1,27 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@keyframes gradient-shift {
+  0% { background-position: 0% center; }
+  50% { background-position: 100% center; }
+  100% { background-position: 0% center; }
+}
+.animate-gradient {
+  animation: gradient-shift 3s ease infinite;
+}
+
+@layer base {
+  * { @apply border-salon-border; }
+  html { scroll-behavior: smooth; }
+  body { @apply bg-salon-dark text-salon-text font-body antialiased overflow-x-hidden; }
+  ::-webkit-scrollbar { width: 5px; }
+  ::-webkit-scrollbar-track { @apply bg-salon-dark; }
+  ::-webkit-scrollbar-thumb { @apply bg-salon-sage/30 rounded-full; }
+  ::-webkit-scrollbar-thumb:hover { @apply bg-salon-sage/50; }
+  ::selection { @apply bg-salon-sage/20 text-salon-sage-light; }
+}
+
+@layer utilities {
+  .text-balance { text-wrap: balance; }
+}
